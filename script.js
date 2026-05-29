@@ -1,28 +1,26 @@
-//your JS code here. If required.
+ const speedInput = document.getElementById("speed");
     const textEl = document.getElementById("text");
-    const speedEl = document.getElementById("speed");
-    const text = "We love Programming!";
+    const fullText = "We love Programming!";
 
-    let index = 0;
-    let timer;
+    let i = 0;
+    let timerId = null;
 
-    function typeText() {
-      const speed = 500 / Number(speedEl.value || 1);
+    function startAnimation() {
+      clearInterval(timerId);
+      i = 0;
+      textEl.textContent = "";
 
-      textEl.textContent = text.slice(0, index + 1);
-      index++;
+      const delay = 500 / Number(speedInput.value || 1);
 
-      if (index < text.length) {
-        timer = setTimeout(typeText, speed);
-      }
+      timerId = setInterval(() => {
+        textEl.textContent += fullText[i];
+        i++;
+
+        if (i === fullText.length) {
+          clearInterval(timerId);
+        }
+      }, delay);
     }
 
-    speedEl.addEventListener("input", () => {
-      clearTimeout(timer);
-      index = 0;
-      textEl.textContent = "";
-      typeText();
-    });
-
-    typeText();
-
+    speedInput.addEventListener("input", startAnimation);
+    startAnimation();
