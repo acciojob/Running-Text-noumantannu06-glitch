@@ -2,25 +2,26 @@
     const textEl = document.getElementById("text");
     const fullText = "We love Programming!";
 
-    let i = 0;
-    let timerId = null;
+    let index = 0;
+    let timerId;
 
-    function startAnimation() {
+    function startTyping() {
       clearInterval(timerId);
-      i = 0;
+      index = 0;
       textEl.textContent = "";
 
       const delay = 500 / Number(speedInput.value || 1);
 
       timerId = setInterval(() => {
-        textEl.textContent += fullText[i];
-        i++;
+        textEl.textContent += fullText[index];
+        index++;
 
-        if (i === fullText.length) {
+        if (index >= fullText.length) {
           clearInterval(timerId);
         }
       }, delay);
     }
 
-    speedInput.addEventListener("input", startAnimation);
-    startAnimation();
+    speedInput.addEventListener("input", startTyping);
+
+    startTyping();
