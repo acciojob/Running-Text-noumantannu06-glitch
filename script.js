@@ -1,26 +1,27 @@
 const speedInput = document.getElementById("speed");
     const textEl = document.getElementById("text");
-    const message = "We love Programming!";
+    const fullText = "We love Programming!";
 
-    let index = 0;
     let timerId = null;
 
-    function startTyping() {
+    function runText() {
       clearInterval(timerId);
-      index = 0;
+
+      const speed = Number(speedInput.value) || 1;
+      const delay = 500 / speed;
+
+      let index = 0;
       textEl.textContent = "";
 
-      const delay = 500 / Number(speedInput.value || 1);
-
       timerId = setInterval(() => {
-        textEl.textContent += message[index];
+        textEl.textContent = fullText.slice(0, index + 1);
         index += 1;
 
-        if (index >= message.length) {
+        if (index >= fullText.length) {
           clearInterval(timerId);
         }
       }, delay);
     }
 
-    speedInput.addEventListener("input", startTyping);
-    startTyping();
+    speedInput.addEventListener("input", runText);
+    runText();
