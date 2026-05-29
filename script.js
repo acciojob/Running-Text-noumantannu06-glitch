@@ -1,6 +1,6 @@
  const speedInput = document.getElementById("speed");
     const textEl = document.getElementById("text");
-    const fullText = "We love Programming!";
+    const fullText = "We love Programming";
 
     let index = 0;
     let timerId;
